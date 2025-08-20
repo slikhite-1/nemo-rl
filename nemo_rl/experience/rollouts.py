@@ -358,7 +358,7 @@ def run_multi_turn_rollout(
     # Tracking per-turn metrics
     total_gen_tokens_per_turn = []
     active_samples_per_turn = []
-
+    print("max turns", max_rollout_turns)
     for turn in range(max_rollout_turns):
         if len(active_indices) == 0:
             break
@@ -416,7 +416,7 @@ def run_multi_turn_rollout(
         truncation_mask = torch.zeros_like(env_output.terminateds, dtype=torch.bool)
         for i, global_idx in enumerate(active_indices.tolist()):
             env_obs_content = env_output.observations[i]["content"]
-            print("env obs content ", env_obs_content)
+            #print("env obs content ", env_obs_content)
             # Tokenize the raw content from the environment
             # TODO @sahilj: handle if we want these subsequent messages to have a chat template
             tokenized_obs = tokenizer(
@@ -483,7 +483,7 @@ def run_multi_turn_rollout(
         
         print("continuing indices ", continuing_indices_global)
         for global_idx in continuing_indices_global.tolist():
-            print("here in append next user question")
+            #print("here in append next user question")
             _append_next_user_question(
                 current_batch,
                 global_idx,
@@ -491,7 +491,7 @@ def run_multi_turn_rollout(
                 max_seq_len,
                 sample_token_counts,
             )
-        print("current batch ", current_batch)
+        #print("current batch ", current_batch)
 
     # Record samples that reached max turns
     sample_max_turns_reached[active_indices] = True

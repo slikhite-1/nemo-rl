@@ -453,6 +453,7 @@ class MultiTurnToolEnvironment(EnvironmentInterface):
             next_stop_strings=next_stop_strings,
             rewards=torch.tensor(rewards, dtype=torch.float32),
             terminateds=torch.tensor(terminateds, dtype=torch.bool),
+            answers=None
         )
 
     def shutdown(self):
